@@ -1,0 +1,2 @@
+# This directory contains RSA key pairs for JWT signing
+# Keys should be generated and not committed to version control

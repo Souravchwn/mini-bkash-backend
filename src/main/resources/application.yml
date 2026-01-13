@@ -29,8 +29,13 @@ spring:
 
 server:
   port: 8080
-  servlet:
-    context-path: /api/v1
+
+app:
+  security:
+    max-failed-attempts: 5
+    lock-duration-minutes: 30
+  jwt:
+    expiration: 900000
 
 logging:
   level:
@@ -59,7 +64,7 @@ rate-limiting:
 # Encryption configuration
 encryption:
   aes:
-    key: ${AES_ENCRYPTION_KEY:defaultkey1234567890123456789012}
+    key: ${AES_ENCRYPTION_KEY:12345678901234567890123456789012}  # 32 bytes for AES-256
 
 ---
 spring:
@@ -72,6 +77,12 @@ spring:
     username: ${DB_USERNAME:minibkash}
     password: ${DB_PASSWORD:password}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
   
   redis:
     host: localhost
@@ -116,6 +127,13 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
   
   redis:
     host: ${REDIS_HOST}
